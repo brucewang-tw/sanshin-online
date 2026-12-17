@@ -25,6 +25,16 @@ test("可以輸入譜字、半拍、休符、掛音，重新整理後還在", as
   await page.locator("[data-action='kake']").click();
   await expect(page.locator("[data-col='0'][data-cell='0']")).toHaveAttribute("data-articulation", "kake");
 
+  await page.locator("[data-col='0'][data-cell='2']").click();
+  await page.locator("[data-action='uchi']").click();
+  await expect(page.locator("[data-col='0'][data-cell='2']")).toHaveAttribute("data-articulation", "uchi");
+  await page.locator("#mark-name").fill("A");
+  await page.locator("[data-action='mark']").click();
+  await page.locator("[data-col='0'][data-cell='4']").click();
+  await page.locator("[data-action='jump']").click();
+  await expect(page.locator("[data-col='0'][data-cell='2']")).toHaveAttribute("data-mark", "A");
+  await expect(page.locator("[data-col='0'][data-cell='4']")).toHaveAttribute("data-jump", "A");
+
   await expect(page.locator("#save-status")).toHaveText("已儲存");
   await page.reload();
   await page.getByRole("button", { name: "回曲目" }).click();
