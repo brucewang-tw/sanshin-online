@@ -1,5 +1,8 @@
-# 在 ai-server 上、從 deploy 目錄執行。
+# 在 ai-server 的 ~/sanshin-online/deploy 執行。
+# name 固定專案名稱，避免 compose 用資料夾名 deploy 當專案與網路名稱。
 # 只綁內網 IP，靜態檔唯讀掛載，只用 http。不要把網站檔烤進映像。
+name: sanshin-online
+
 services:
   sanshin-online:
     image: nginx:alpine
