@@ -1,0 +1,4 @@
+這些 SVG 字形來自 threedaymonk/kunkunshi-symbols
+https://github.com/threedaymonk/kunkunshi-symbols
+授權：Unlicense（公有領域），全文見同目錄 UNLICENSE。
+本專案沒有修改字形路徑。沒有使用該套件裡的聲樂譜符號（才、凡、勺）。
