@@ -1,0 +1,12 @@
+# 在 ai-server 上、從 deploy 目錄執行。
+# 只綁內網 IP，靜態檔唯讀掛載，只用 http。不要把網站檔烤進映像。
+services:
+  sanshin-online:
+    image: nginx:alpine
+    container_name: sanshin-online
+    restart: unless-stopped
+    ports:
+      - "192.168.100.122:9091:80"
+    volumes:
+      - ../dist:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
